@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10090d">
+  <title>The Vampire Diaries — Mystic Falls</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#080609;--wine:#4b071b;--wine2:#7d1732;--cream:#e8dfd2;--muted:#aa9ca0;--line:rgba(183,151,119,.24)}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--cream);font-family:Manrope,Arial,sans-serif}
+    a{color:inherit;text-decoration:none}
+    .hero{min-height:100vh;position:relative;display:flex;align-items:flex-end;overflow:hidden;background:#090609}
+    .hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,2,4,.28) 0%,rgba(5,2,5,.48) 42%,#080609 100%),url("assets/poster.webp") center 22%/cover no-repeat;transform:scale(1.015)}
+    .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,2,5,.72),rgba(10,3,8,.12) 78%),radial-gradient(ellipse at 50% 45%,transparent 20%,rgba(0,0,0,.32) 100%)}
+    .topbar{position:absolute;z-index:2;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:26px 6vw;color:#f0e3e5;letter-spacing:.18em;text-transform:uppercase;font-size:10px}
+    .topbar .brand{font-family:"Cormorant Garamond",serif;font-size:21px;letter-spacing:.2em}
+    .topbar nav{display:flex;gap:28px}
+    .topbar nav a{opacity:.8;transition:.2s}.topbar nav a:hover{opacity:1;color:#e7a7b4}
+    .hero-content{position:relative;z-index:1;padding:0 9vw 9vh;max-width:850px}
+    .eyebrow{color:#b78b65;letter-spacing:.34em;text-transform:uppercase;font-size:10px}
+    h1{font-family:"Cormorant Garamond",serif;font-size:clamp(64px,11vw,142px);font-weight:400;line-height:.78;letter-spacing:-.045em;margin:22px 0 25px;text-shadow:0 8px 40px #000}
+    h1 span{display:block;color:#d9c7cb;font-style:italic;font-size:.64em;margin-left:14vw}
+    .hero-content p{max-width:420px;color:#d4c5c9;font-size:13px;line-height:1.9;margin:30px 0}
+    .enter{display:inline-flex;align-items:center;gap:18px;border:1px solid rgba(232,193,202,.65);padding:15px 22px;text-transform:uppercase;letter-spacing:.2em;font-size:10px;transition:.25s;background:rgba(48,10,24,.35)}
+    .enter:hover{background:var(--wine);border-color:var(--wine)}
+    .enter b{font-size:17px;font-weight:300}
+    .section{padding:105px 9vw;position:relative}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:25px;margin-bottom:38px}
+    .kicker{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#c17b8b}
+    h2{font:500 clamp(38px,5vw,65px)/.95 "Cormorant Garamond",serif;margin:12px 0 0}
+    .intro{max-width:420px;color:var(--muted);font-size:13px;line-height:1.9}
+    .video-section{background:radial-gradient(ellipse at 15% 20%,rgba(91,15,37,.22),transparent 42%),linear-gradient(130deg,#160811,#080609 68%);padding-top:92px}
+    .video-frame{position:relative;border:1px solid var(--line);padding:10px;background:#090609;box-shadow:0 25px 80px rgba(0,0,0,.45)}
+    video{display:block;width:100%;max-height:650px;background:#050305;object-fit:contain}
+    .video-caption{display:flex;justify-content:space-between;gap:20px;padding:17px 5px 4px;color:#c8b5ba;font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+    .story-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:7vw;align-items:center}
+    .story-copy p{font-size:14px;line-height:2;color:#c6b7bb;max-width:570px}
+    .story-copy .drop{font:500 25px/1.4 "Cormorant Garamond",serif;color:#eadfe0}
+    .story-image{position:relative}
+    .story-image img{width:100%;display:block;filter:brightness(.82);border:1px solid var(--line)}
+    .story-image:after{content:"MYSTIC FALLS";position:absolute;bottom:-18px;right:-18px;background:var(--wine);padding:14px 22px;font-size:9px;letter-spacing:.24em}
+    .characters{background:radial-gradient(ellipse at 85% 10%,rgba(82,12,31,.16),transparent 38%),#070508}
+    .character-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .character{border-top:1px solid var(--line);padding-top:18px}
+    .character .number{font:italic 18px "Cormorant Garamond",serif;color:#a65b6e}
+    .character h3{font:500 30px "Cormorant Garamond",serif;margin:10px 0 5px}
+    .character .role{color:#c17b8b;font-size:9px;text-transform:uppercase;letter-spacing:.2em}
+    .character p{color:#b8a8ad;font-size:12px;line-height:1.8}
+    .cast-photo{margin-top:50px;display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
+    .cast-photo img{width:100%;height:100%;max-height:440px;object-fit:cover;filter:brightness(.8)}
+    .vibe{background:radial-gradient(ellipse at 50% 0%,rgba(103,14,39,.25),transparent 55%),linear-gradient(180deg,#12070d,#060507);text-align:center}
+    .vibe .section-head{display:block;text-align:center}
+    .vibe .intro{margin:20px auto 0}
+    .vibe .video-frame{max-width:850px;margin:0 auto;text-align:left}
+    .vibe-mark{font:italic clamp(42px,8vw,90px)/1 "Cormorant Garamond",serif;color:#d4a0aa;margin:0 0 30px}
+    .vibe-mark span{color:#8d3048}
+    .quote{padding:70px 20px;text-align:center;background:#090609}
+    .quote p{font:italic clamp(25px,4vw,43px)/1.3 "Cormorant Garamond",serif;color:#d9c8cc;max-width:760px;margin:0 auto}
+    .quote small{display:block;margin-top:22px;color:#a66b7a;letter-spacing:.25em;font-size:9px}
+    footer{padding:28px 6vw;display:flex;justify-content:space-between;gap:15px;color:#806f75;font-size:9px;letter-spacing:.18em;text-transform:uppercase;border-top:1px solid var(--line)}
+
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E")}
+    .hero{border-bottom:1px solid rgba(183,151,119,.28)}
+    .topbar .brand{color:#c5a47f}
+    .topbar nav a:hover{color:#c5a47f}
+    .enter{border-color:rgba(190,151,112,.62);color:#e8dfd2}
+    .enter:hover{background:#4b071b;border-color:#8d3048}
+    .section{isolation:isolate}
+    .section:before{content:"✦";position:absolute;top:35px;left:50%;transform:translateX(-50%);color:rgba(183,151,119,.38);font-size:13px;letter-spacing:1em}
+    .kicker{color:#b78b65}
+    .story-image:after{background:#4b071b;color:#e8dfd2}
+    .character .number{color:#a66b7a}
+    .character .role{color:#b78b65}
+    .photo-gallery{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;margin-top:18px}
+    .photo-gallery .gallery-main{min-height:420px}
+    .photo-gallery .gallery-side{display:grid;grid-template-rows:1fr 1fr;gap:18px}
+    .photo-gallery img{width:100%;height:100%;min-height:190px;object-fit:cover;display:block;border:1px solid rgba(183,151,119,.35);filter:sepia(.15) brightness(.82);transition:filter .35s,transform .35s}
+    .photo-gallery img:hover{filter:sepia(.05) brightness(1);transform:scale(1.01)}
+    .gallery-label{margin-top:12px;color:#9e8174;font-size:9px;letter-spacing:.22em;text-transform:uppercase}
+    .ornament{height:1px;max-width:240px;margin:48px auto;background:linear-gradient(90deg,transparent,#9b765b,transparent)}
+    .quote{border-top:1px solid rgba(183,151,119,.2)}
+    .quote p{color:#d8c8b9}
+    .vibe-mark span{color:#8d3048}
+    footer{border-top:1px solid rgba(183,151,119,.2)}
+
+    @media(max-width:800px){.topbar{padding:20px 6vw}.topbar nav{gap:13px}.topbar nav a{font-size:8px}.hero-content{padding:0 7vw 8vh}.section{padding:75px 7vw}.section-head{display:block}.intro{margin-top:20px}.story-grid{grid-template-columns:1fr}.story-image{max-width:550px}.character-grid{grid-template-columns:repeat(2,1fr);row-gap:28px}.cast-photo{grid-template-columns:1fr 1fr}.video-caption{font-size:8px}}
+    @media(max-width:480px){.photo-gallery{grid-template-columns:1fr}.photo-gallery .gallery-main{min-height:280px}.photo-gallery .gallery-side{grid-template-rows:auto auto}.photo-gallery .gallery-side img{height:250px}.topbar .brand{font-size:17px}.topbar nav{gap:9px}.topbar nav a{letter-spacing:.08em}.hero:before{background-position:48% top}.hero-content p{font-size:12px}.character-grid{grid-template-columns:1fr 1fr}.cast-photo{grid-template-columns:1fr}.cast-photo img{max-height:300px}.video-caption{display:block;line-height:2}footer{display:block;line-height:2.2}}
+  </style>
+</head>
+<body>
+  <header class="hero" id="home">
+    <div class="topbar">
+      <a class="brand" href="#home">Mystic Falls</a>
+      <nav><a href="#story">О сериале</a><a href="#characters">Герои</a><a href="#vibe">Vibe</a></nav>
+    </div>
+    <div class="hero-content">
+      <div class="eyebrow">Some secrets never die</div>
+      <h1>The Vampire <span>Diaries</span></h1>
+      <p>Маленький город, старые тайны и чувства, которые сильнее времени. Добро пожаловать в Мистик-Фоллс.</p>
+      <a class="enter" href="#first-video" id="openDiary">Открыть дневник <b>↘</b></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="section video-section" id="first-video">
+      <div class="section-head">
+        <div><div class="kicker">01 / A little moment</div><h2>Вспомним эту историю</h2></div>
+        <p class="intro">Небольшой видео-момент из «Дневников вампира». Нажми на воспроизведение и снова окажись в атмосфере сериала.</p>
+      </div>
+      <div class="video-frame">
+        <video id="openingVideo" controls playsinline preload="metadata" poster="assets/elena-damon.webp">
+          <source src="assets/damon-scene.mp4" type="video/mp4">
+          Твой браузер не поддерживает видео.
+        </video>
+        <div class="video-caption"><span>The Vampire Diaries</span><span> Mystic Falls · 01</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="story">
+      <div class="story-grid">
+        <div class="story-copy">
+          <div class="kicker">02 / The story</div>
+          <h2>Город, в котором<br>всё не так просто</h2>
+          <p class="drop">Мистик-Фоллс выглядит обычным американским городком. Но за его уютными улицами скрывается история, в которой переплелись вампиры, ведьмы, оборотни и древние семейные тайны.</p>
+          <p>В центре сюжета — Елена Гилберт, чья жизнь меняется после знакомства с загадочными братьями Сальваторе. Стефан пытается жить по человеческим правилам, а Деймон следует собственным желаниям. Между ними, Еленой и их друзьями постепенно раскрывается прошлое города.</p>
+          <p>Это история не только о сверхъестественном, но и о дружбе, выборе, семье и последствиях решений.</p>
+        </div>
+        <div class="story-image"><img src="assets/mystic-falls.webp" alt="Табличка Мистик-Фоллс"></div>
+      </div>
+    </section>
+
+    <section class="section characters" id="characters">
+      <div class="section-head">
+        <div><div class="kicker">03 / The people</div><h2>Те, кто создают историю</h2></div>
+        <p class="intro">У каждого здесь своя тайна, своя сила и своя причина остаться в Мистик-Фоллс.</p>
+      </div>
+      <div class="character-grid">
+        <article class="character"><div class="number">01</div><h3>Елена Гилберт</h3><div class="role">The girl in the middle</div><p>Добрая и сильная девушка, вокруг которой разворачиваются события. Ей приходится заново узнавать себя и тех, кого она любит.</p></article>
+        <article class="character"><div class="number">02</div><h3>Деймон Сальваторе</h3><div class="role">The dangerous one</div><p>Остроумный, непредсказуемый и непростой вампир. За его дерзостью скрывается гораздо больше, чем кажется сначала.</p></article>
+        <article class="character"><div class="number">03</div><h3>Стефан Сальваторе</h3><div class="role">The good brother</div><p>Сдержанный и заботливый брат Деймона. Он старается контролировать свою вампирскую природу и поступать правильно.</p></article>
+        <article class="character"><div class="number">04</div><h3>Бонни Беннетт</h3><div class="role">The witch</div><p>Верная подруга Елены и могущественная ведьма. Её магия не раз становится надеждой для всех друзей.</p></article>
+        <article class="character"><div class="number">05</div><h3>Кэролайн Форбс</h3><div class="role">The bright one</div><p>Энергичная, целеустремлённая и заботливая. Со временем она открывает в себе силу, о которой раньше не подозревала.</p></article>
+      </div>
+      <div class="cast-photo">
+        <img src="assets/girls.webp" alt="Елена, Кэролайн и Бонни">
+        <img src="assets/pendant.webp" alt="Подвеска на фоне страниц книги">
+      </div>
+      <div class="ornament"></div>
+      <div class="kicker">05 / The old world</div>
+      <h2 style="margin:12px 0 24px">Темнота...</h2>
+      <div class="photo-gallery">
+        <div>
+          <img class="gallery-main" src="assets/ballroom-sepia.webp" alt="Герои на старинном балу в Мистик-Фоллс">
+          <div class="gallery-label">A night to remember · The founders' ball</div>
+        </div>
+        <div class="gallery-side">
+          <div>
+            <img src="assets/caroline-klaus.webp" alt="Кэролайн и Клаус на балу">
+            <div class="gallery-label">Caroline & Klaus</div>
+          </div>
+          <div>
+            <img src="assets/elena-damon-bw.webp" alt="Елена и Деймон в чёрно-белом кадре">
+            <div class="gallery-label">Elena & Damon</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section vibe" id="vibe">
+      <div class="section-head">
+        <div class="kicker">04 / The atmosphere</div>
+        <h2 class="vibe-mark">Vampire <span>Vibe</span></h2>
+        <p class="intro">Ночь, огни, знакомые лица и настроение, которое невозможно перепутать ни с чем. Ещё один ролик — просто чтобы прочувствовать вайб «Дневников вампира».</p>
+      </div>
+      <div class="video-frame">
+        <video controls playsinline preload="metadata" poster="assets/girls.webp">
+          <source src="assets/mystic-falls-vibe.mp4" type="video/mp4">
+          Твой браузер не поддерживает видео.
+        </video>
+        <div class="video-caption"><span>Vampire Vibe</span><span>Mystic Falls · 02</span></div>
+      </div>
+    </section>
+
+    <section class="quote">
+      <p>“You have no idea what I look like when I’m not in love with you.”</p>
+      <small>THE VAMPIRE DIARIES</small>
+    </section>
+  </main>
+  <footer><span>Made with a little darkness</span><span>The Vampire Diaries · Mystic Falls</span></footer>
+<script>
+    document.getElementById("openDiary").addEventListener("click", function () {
+      const video = document.getElementById("openingVideo");
+      setTimeout(() => {
+        video.play().catch(() => {
+          // Если браузер блокирует автозапуск, кнопка Play останется доступна.
+        });
+      }, 350);
+    });
+  </script>
+</body>
+</html>
